@@ -15,7 +15,7 @@
 :root {
   --bg:#181818; --bg-2:#1E1E1E; --card:#26262B;
   --orange:#FF7A1A; --orange-2:#FF9900; --ink:#160A04;
-  --text:#FAFAFA; --text-2:#E4E4E7; --text-3:#A1A1AA;
+  --text:#FAFAFA; --text-2:#E4E4E7; --text-3:#A1A1AA; --text-desc:#C4C4CC;   /* text-desc: 서비스 카드·STEP 설명글 (text-3보다 한 단계 밝게) */
   --tag-bg:#482017; --tag-text:#F3400D;
   --grad:linear-gradient(90deg, #FF6C26 0%, #E14914 100%);
   --cross:60px;   /* 상단 사이트 전환 바 높이 (gnb-cross.js) */
@@ -282,7 +282,7 @@ button { font-family:inherit; }
   .hero-box { position:absolute; inset:0; z-index:2; will-change:clip-path; }
   .hero-neon { display:block; }
   .hero-stage { position:sticky; top:var(--st); height:calc(100vh - var(--st)); }
-  .hdecor { display:block; }
+  /* .hdecor { display:block; }   [OFF] 인트로 둥둥 아이콘(코인·별·하트·뱃지) 잠시 끔 — 다시 켜려면 이 줄 주석만 풀기 */
   .hero-hint { display:flex; }
   /* 토스 비율 기준: 타이틀은 화면 가운데에서 왼쪽 540px 지점 고정, 폰은 화면 가로 68% 지점에 세로 87% 크기 */
   .hero-grid { max-width:none; height:100%; display:flex; align-items:center; padding:0; }
@@ -298,6 +298,11 @@ button { font-family:inherit; }
 .svc { scroll-margin-top:var(--st); background:var(--bg); padding:clamp(64px,8vw,120px) 0; }
 .svc.alt { background:var(--bg-2); }
 .svc + .svc { border-top:1px solid rgba(255,255,255,.06); }
+/* 섹션별 은은한 색 기운: PC방·마일리지 = 없음 / 게임 월렛 = 블루·퍼플 (글자·버튼의 브랜드 오렌지는 그대로) */
+/* #pcbang: 배경 오렌지 빛 삭제 (기본 배경색 그대로) */
+#gamewallet { background:radial-gradient(60% 55% at 12% 30%, rgba(90,110,255,.13), rgba(90,110,255,0)), radial-gradient(55% 55% at 92% 85%, rgba(160,80,255,.11), rgba(160,80,255,0)), var(--bg-2); }
+@media (min-width:1024px) { #gamewallet { background-attachment:fixed; } }   /* PC: 화면 고정 구간이라 배경도 화면 기준으로 고정 (윙배너 앞 카드 페이드에 배경이 같이 지워지지 않도록 섹션에 깔음) */
+/* #mileage: 배경 오렌지 빛 삭제 (카드 안쪽 빛과 방향이 엇갈려 어색해서 기본 배경색 그대로) */
 .svc-head { display:flex; flex-direction:column; gap:14px; align-items:center; text-align:center; margin-bottom:clamp(32px,4vw,56px); }
 .svc-head .tag { align-self:center; }
 .svc-head h2 { margin:0; font-family:var(--display); font-size:clamp(31px,3.8vw,48px); font-weight:800; line-height:1.3; letter-spacing:-.025em; color:#fff; }
@@ -338,7 +343,7 @@ button { font-family:inherit; }
 .svc-body { position:relative; z-index:1; display:flex; flex-direction:column; gap:8px; padding:22px 14px 14px; }
 .svc-num { font-family:var(--display); font-size:15px; font-weight:800; color:var(--orange); letter-spacing:.02em; }
 .svc-title { font-size:clamp(20px,1.7vw,24px); font-weight:800; color:#fff; letter-spacing:-.02em; line-height:1.35; }
-.svc-body p { margin:0; font-size:15px; color:var(--text-3); line-height:1.6; }
+.svc-body p { margin:0; font-size:16px; color:var(--text-desc); line-height:1.6; }
 /* PC방 이용: 왼쪽 폰 고정 + 오른쪽 STEP 세로 목록 (토스형)
    PC: 스크롤해서 화면 가운데 온 STEP이 진해지고(.on), 폰 화면이 그 STEP 화면으로 바뀜 / 태블릿·모바일: STEP마다 글 + 이미지 세로 */
 .flow-steps { list-style:none; max-width:560px; margin:0 auto; padding:0; }
@@ -350,7 +355,7 @@ button { font-family:inherit; }
 .flow-no { display:flex; align-items:center; gap:10px; font-size:15px; font-weight:700; color:var(--text-2); }
 .flow-no b { font-family:var(--display); font-size:13px; font-weight:800; color:var(--orange); letter-spacing:.04em; }
 .flow-txt h3 { margin:12px 0 0; font-size:clamp(23px,2.4vw,34px); font-weight:800; color:#fff; letter-spacing:-.025em; line-height:1.3; }
-.flow-txt p { margin:12px 0 0; font-size:clamp(15px,1.25vw,18px); color:var(--text-3); line-height:1.65; }
+.flow-txt p { margin:12px 0 0; font-size:clamp(16px,1.3vw,19px); color:var(--text-desc); line-height:1.65; }
 .flow-shot { margin-top:22px; }
 .flow-phone { display:none; }
 @media (max-width:767px) { #pcbang .flow { padding-left:20px; padding-right:20px; }   /* 모바일 가로 스와이프용 좌우 여백 0 규칙에서 제외 */
@@ -359,7 +364,7 @@ button { font-family:inherit; }
   .flow { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:clamp(40px,6vw,96px); }
   .flow-phone { display:flex; align-self:start; position:sticky; top:var(--st); height:calc(100vh - var(--st)); align-items:center; justify-content:center; }
   .flow-phone-in { position:relative; height:min(660px, calc(100vh - var(--st) - 72px)); aspect-ratio:1000 / 2068; }
-  .flow-phone-in::before { content:''; position:absolute; left:-70%; right:-70%; top:15%; bottom:15%; background:radial-gradient(closest-side, rgba(255,122,26,.2), rgba(255,122,26,0)); pointer-events:none; }
+  /* 폰 뒤 오렌지 빛 삭제 */
   /* 화면 전환: 새 화면이 위에서 페이드인, 이전 화면(.prev)은 그 아래 그대로 → 폰 테두리는 그대로 있고 화면만 바뀌는 느낌 */
   .flow-scr { position:absolute; inset:0; width:100%; height:100%; opacity:0; filter:drop-shadow(0 30px 50px rgba(0,0,0,.5)); transition:opacity 0s .5s; }
   .flow-scr.prev { opacity:1; z-index:1; transition:none; }
@@ -437,7 +442,7 @@ button { font-family:inherit; }
   .is-hs .svc-shot { aspect-ratio:1/.86; }
   .is-hs .svc-body { padding:14px 10px 8px; gap:6px; }
   .is-hs .svc-title { font-size:19px; }
-  .is-hs .svc-body p { font-size:14px; line-height:1.55; }
+  .is-hs .svc-body p { font-size:15px; line-height:1.55; }
 }
 
 /* ---------- Download CTA ---------- */
