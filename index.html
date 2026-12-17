@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>피카플레이 2.0 — 모든 플레이 기록이 혜택으로 돌아온다!</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap"><!-- 히어로 4번 미션 화면 글자용 -->
+<link rel="stylesheet" href="css/style.css?v=20261217v">
+</head>
+<body>
+<!-- 크래프트박스 ↔ 피카플레이 사이트 전환 바 -->
+<script src="../../gnb-cross/gnb-cross.js?v=20261130" data-site="picaplay"></script>
+
+<!-- ===== GNB ===== -->
+<header class="gnb" id="gnb">
+  <div class="container gnb-inner">
+    <a href="#hero" class="gnb-logo" data-scroll><img src="assets/picaplay-logo.svg" alt="피카플레이"></a>
+    <nav class="gnb-nav pc-only">
+      <a href="#pcbang" data-scroll data-ga="gnb_pcbang">PC방 이용</a>
+      <a href="#gamewallet" data-scroll data-ga="gnb_gamewallet">게임 월렛</a>
+      <a href="#mileage" data-scroll data-ga="gnb_mileage">마일리지</a>
+    </nav>
+    <div class="gnb-actions">
+      <button class="btn-dl btn-gnb mo-only" data-download data-ga="gnb_download_mo"><span>앱 설치</span><i class="btn-dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></button>
+      <!-- PC방 찾기: 링크 주소 확인 필요 (임시 #) -->
+      <a class="btn-find pc-only" href="#" data-ga="gnb_pc_search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>PC방 찾기</span></a>
+      <button class="btn-dl btn-gnb pc-only" data-download data-ga="gnb_download"><span>무료로 앱 받기</span><i class="btn-dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div class="hero-stage" id="heroStage">
+    <!-- 메인 히어로 배경: 첫 진입 화면(인트로 문구 뒤)에 보임 -->
+    <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+    <div class="hero-topfade" aria-hidden="true"></div>
+    <!-- 꾸밈 요소 (PC 스크롤 연출 시 바깥으로 흩어짐) -->
+    <div class="hdecor glow hd-coin2" data-dx="-1" data-dy="-0.8"><img src="assets/bn-coin2.webp" alt=""></div>
+    <div class="hdecor hd-coin1" data-dx="-0.5" data-dy="1"><img src="assets/bn-coin1.webp" alt=""></div>
+    <div class="hdecor hd-star" data-dx="-0.4" data-dy="-1"><img src="assets/mate-star.webp" alt=""></div>
+    <div class="hdecor glow hd-coin3" data-dx="1" data-dy="-0.8"><img src="assets/bn-coin3.webp" alt=""></div>
+    <div class="hdecor hd-badge2" data-dx="0.3" data-dy="-1"><img src="assets/badge-02.webp" alt=""></div>
+    <div class="hdecor hd-badge1" data-dx="1" data-dy="0.8"><img src="assets/badge-01.webp" alt=""></div>
+    <div class="hdecor hd-heart" data-dx="0.5" data-dy="1"><img src="assets/mate-heart.webp" alt=""></div>
+
+    <div class="hero-hint" id="heroHint"><span>SCROLL</span><i></i></div>
+
+    <!-- 인트로 문구 (PC 스크롤 연출 첫 화면) -->
+    <div class="hero-intro" id="heroIntro">
+      <p><span data-iline>세상에 없던</span><span data-iline>나만의 <span class="grad">게임 월렛</span></span></p>
+    </div>
+
+    <!-- 확장 박스: 문구 사이에서 작게 나와 화면 전체로 커지며, 안쪽이 메인 히어로가 됨 (PC) -->
+    <!-- 박스 네온: 열리는 박스 테두리를 따라가는 네온 (PC) -->
+    <div class="hero-neon" id="heroNeon" aria-hidden="true"><i class="hn-ring"></i></div>
+    <div class="hero-box" id="heroBox">
+    <div class="hero-box-tint" id="heroBoxTint" aria-hidden="true"></div>
+
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="hero-title" id="heroTitle">
+          <h1><span data-hline>세상에 없던 나만의</span><span data-hline>게임 월렛 <span class="grad">피카플레이</span></span></h1>
+        </div>
+        <p class="hero-sub pc-only" data-hfade>게임카드로 나를 표현하고,<br>함께할 메이트를 찾아보고,<br>전국·단골 PC방 랭킹에 도전하세요</p>
+        <p class="hero-sub-mo mo-only">게임카드로 나를 표현하고,<br>함께할 메이트를 찾아보고,<br>전국·단골 PC방 랭킹에 도전하세요</p>
+        <div class="hero-cta-mo mo-only">
+          <button class="btn-dl btn-hero-mo" data-download data-ga="hero_download_mo"><span>무료로 앱 받기</span><i class="btn-dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></button>
+        </div>
+        <div class="hero-cta pc-only" data-hfade>
+          <button class="btn-dl btn-hero" data-download data-ga="hero_download"><span>무료로 앱 받기</span><i class="btn-dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></button>
+        </div>
+        <!-- 기능 소개 목록 (PC): 메인 타이틀 다음 스크롤부터 4개 섹션, 스크롤 위치에 따라 펼쳐지는 항목이 바뀜 -->
+        <div class="hero-feat" id="heroFeat"><ol class="hf-list">
+          <li class="hf-item is-on"><button type="button" class="hf-btn" data-hf="0"><span class="hf-num">01</span>게임 카드로 나를 증명</button><div class="hf-body"><div><p>게임 계정을 연결하면 내 티어와 전적을 <br>게임카드에서 한눈에 볼 수 있어요</p></div></div><i class="hf-bar" aria-hidden="true"></i></li>
+          <li class="hf-item"><button type="button" class="hf-btn" data-hf="1"><span class="hf-num">02</span>PC방 QR로그인/ 결제</button><div class="hf-body"><div><p>PC방 자리에서 QR을 스캔하면 아이디를 <br>직접 입력하지 않아도 로그인할 수 있어요</p></div></div><i class="hf-bar" aria-hidden="true"></i></li>
+          <li class="hf-item"><button type="button" class="hf-btn" data-hf="2"><span class="hf-num">03</span>같이 게임할 메이트 찾기</button><div class="hf-body"><div><p>함께 플레이할 메이트를 찾고 <br>파티를 꾸려보세요</p></div></div><i class="hf-bar" aria-hidden="true"></i></li>
+          <li class="hf-item"><button type="button" class="hf-btn" data-hf="3"><span class="hf-num">04</span>게임하고 마일리지 받기</button><div class="hf-body"><div><p>다양한 모바일 게임의 플레이 미션에 <br>참여해 피카 마일리지를 받을 수 있어요</p></div></div><i class="hf-bar" aria-hidden="true"></i></li>
+        </ol>
+        <div class="hero-feat-cta"><button class="btn-dl btn-hero" data-download data-ga="hero_feat_download"><span>무료로 앱 받기</span><i class="btn-dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></button></div></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-phone" id="heroPhone">
+          <div class="hero-phone-in">
+            <img src="assets/hero-phone-frame.webp?v=20261214" alt="피카플레이 MY 플레이 월렛 화면">
+            <!-- 폰 화면 영역: 나중에 앱 화면 이미지나 코딩 내용을 이 안에 넣으면 됨 (비율 414x898, 모서리 둥글게 자동 잘림) -->
+            <div class="hero-screen" id="heroScreen">
+              <div class="hs-head"><b>MY 플레이 월렛</b><span>상세보기</span></div>
+              <img class="hs-card" src="assets/wallet-pica.webp?v=20261216" alt="피카페이" style="top:13.0%">
+              <img class="hs-card" src="assets/wallet-mileage.webp?v=20261216" alt="마일리지" style="top:24.6%">
+              <img class="hs-card" src="assets/wallet-craftbox.webp?v=20261216" alt="크래프트박스" style="top:36.2%">
+              <img class="hs-card" src="assets/wallet-lol.webp?v=20261216" alt="리그 오브 레전드" style="top:47.8%">
+              <img class="hs-card" src="assets/wallet-pubg.webp?v=20261216" alt="배틀그라운드" style="top:59.4%">
+              <img class="hs-card" src="assets/wallet-valorant.webp?v=20261216" alt="발로란트" style="top:71.0%">
+              <img class="hs-card" src="assets/wallet-mission3.webp?v=20261216" alt="모바일 게임 플레이 미션" style="top:82.6%">
+            </div>
+            <div class="hero-sheen" aria-hidden="true"></div>
+          </div>
+        </div>
+        <!-- 마지막 기울어진 폰 (PC): 토스 구조 그대로
+             677×827 기준 박스 안에 화면(352×775)을 토스 값으로 기울여 놓고, 그 위에 화면이 뚫린 두께감 폰 테두리를 덮음.
+             박스 전체는 JS가 페이지 크기에 맞게 비율로 줄임. 화면 안(heroTiltScreen) 내용은 자유롭게 바꿔도 됨 -->
+        <div class="hero-tilt" id="heroTilt" aria-hidden="true">
+          <div class="hero-tilt-box" id="heroTiltBox">
+            <img class="hero-tilt-bg" src="assets/hero-phone-tilt-bg.webp?v=20261215" alt=""><!-- 화면 구멍 모양 검정 바탕: 화면 둥근 모서리와 폰 테두리 사이 틈 메움 -->
+            <div class="hero-tilt-phone">
+              <div class="hero-tilt-screen" id="heroTiltScreen">
+                <div class="hts-wallet" id="heroWallet">
+                  <div class="hts-head"><b>MY 플레이 월렛</b><span>상세보기</span></div>
+                  <img class="hts-card" src="assets/wallet-pica.webp?v=20261216" alt="" style="top:13.0%">
+                  <img class="hts-card" src="assets/wallet-mileage.webp?v=20261216" alt="" style="top:24.6%">
+                  <img class="hts-card" src="assets/wallet-craftbox.webp?v=20261216" alt="" style="top:36.2%">
+                  <img class="hts-card" src="assets/wallet-lol.webp?v=20261216" alt="" style="top:47.8%">
+                  <img class="hts-card" src="assets/wallet-pubg.webp?v=20261216" alt="" style="top:59.4%">
+                  <img class="hts-card" src="assets/wallet-valorant.webp?v=20261216" alt="" style="top:71.0%">
+                  <img class="hts-card" src="assets/wallet-mission3.webp?v=20261216" alt="" style="top:82.6%">
+                  <!-- 섹션 2: QR 로그인 화면 (코딩) -->
+                </div>
+                <div class="hts-qr" id="heroQrScreen">
+                  <div class="hq-top"></div><div class="hq-bot"></div>
+                  <p class="hq-msg">PC화면에 PC방 로그인, 결제, 연동<br>QR코드를 스캔 해주세요.</p>
+                  <img class="hq-logo" src="assets/picaplay-logo.svg" alt="">
+                  <span class="hq-tab hq-tab1"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 11V7a3 3 0 0 1 3-3h4M25 4h4a3 3 0 0 1 3 3v4M32 25v4a3 3 0 0 1-3 3h-4M11 32H7a3 3 0 0 1-3-3v-4M9 18h18"/></svg>QR스캔</span>
+                  <span class="hq-tab hq-tab2"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="26" height="26" rx="4"/><text x="18" y="21.5" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor" stroke="none">253</text></svg>번호입력</span>
+                </div>
+                <!-- 섹션 3: 플레이 메이트 화면 (상태바 코딩 + 앱 화면 이미지) -->
+                <div class="hts-mate" id="heroMateScreen">
+                  <span class="hm-time">9:41</span>
+                  <svg class="hm-stat" viewBox="0 0 66 14" fill="#111"><rect x="0" y="9" width="3" height="4" rx="1"/><rect x="5" y="6.5" width="3" height="6.5" rx="1"/><rect x="10" y="4" width="3" height="9" rx="1"/><rect x="15" y="1.5" width="3" height="11.5" rx="1"/><path d="M31 3.2a11 11 0 0 1 8 3.3l-1.4 1.4a9 9 0 0 0-13.2 0L23 6.5a11 11 0 0 1 8-3.3zm0 3.8a7 7 0 0 1 5 2.1l-1.4 1.4a5 5 0 0 0-7.2 0L26 9.1A7 7 0 0 1 31 7zm0 3.8a3 3 0 0 1 2.2.9L31 13.9l-2.2-2.2a3 3 0 0 1 2.2-.9z"/><rect x="43.5" y="1.5" width="19" height="11" rx="3" fill="none" stroke="#111" stroke-opacity=".4"/><rect x="45.5" y="3.5" width="15" height="7" rx="1.5"/><rect x="63.5" y="5" width="1.6" height="4" rx=".8" fill-opacity=".4"/></svg>
+                  <img class="hm-img" src="assets/hero-mate-screen.webp?v=20261215b" alt="">
+                </div>
+                <div class="hts-mile" id="heroMileScreen">
+                  <span class="hm-time">9:41</span>
+                  <svg class="hm-stat" viewBox="0 0 66 14" fill="#111"><rect x="0" y="9" width="3" height="4" rx="1"/><rect x="5" y="6.5" width="3" height="6.5" rx="1"/><rect x="10" y="4" width="3" height="9" rx="1"/><rect x="15" y="1.5" width="3" height="11.5" rx="1"/><path d="M31 3.2a11 11 0 0 1 8 3.3l-1.4 1.4a9 9 0 0 0-13.2 0L23 6.5a11 11 0 0 1 8-3.3zm0 3.8a7 7 0 0 1 5 2.1l-1.4 1.4a5 5 0 0 0-7.2 0L26 9.1A7 7 0 0 1 31 7zm0 3.8a3 3 0 0 1 2.2.9L31 13.9l-2.2-2.2a3 3 0 0 1 2.2-.9z"/><rect x="43.5" y="1.5" width="19" height="11" rx="3" fill="none" stroke="#111" stroke-opacity=".4"/><rect x="45.5" y="3.5" width="15" height="7" rx="1.5"/><rect x="63.5" y="5" width="1.6" height="4" rx=".8" fill-opacity=".4"/></svg>
+                  <!-- 미션 화면: 글자 지운 이미지 + 글자는 SVG 텍스트(Noto Sans KR, 이미지 좌표 1080x2691) → 기울어져도 선명 -->
+                  <div class="hl-img"><img src="assets/hero-mission-bg.webp?v=20261216" alt=""><svg viewBox="0 0 1080 2691" aria-hidden="true"><rect x="0" y="879" width="1080" height="3" fill="#e8eaef"/><rect x="48" y="873" width="110" height="9" fill="#333"/><text x="375" y="101.3" font-size="48" font-weight="700" fill="#333333">게임 플레이 미션</text><text x="879.2" y="99.5" font-size="40.7" font-weight="400" fill="#333333">3,000</text><text x="60.6" y="824.3" font-size="48" font-weight="700" fill="#333333">전체</text><text x="239.6" y="824.5" font-size="48.2" font-weight="700" fill="#8b8e97">단일 미션</text><text x="497.6" y="824.5" font-size="48.2" font-weight="700" fill="#8b8e97">멀티 미션</text><text x="897.6" y="821.7" font-size="35.8" font-weight="400" fill="#8b8e97">추천순</text><text x="789.4" y="965.5" font-size="29" font-weight="500" fill="#ffffff">D-4</text><text x="233.3" y="1077.5" font-size="42.2" font-weight="500" fill="#ffffff">수령완료</text><text x="164.6" y="1227.3" font-size="36.1" font-weight="500" fill="#fff">최대700M+쿠폰</text><text x="735.3" y="1226" font-size="34.6" font-weight="500" fill="#fff">3,000 M</text><text x="95.7" y="1322.4" font-size="42.1" font-weight="700" fill="#333333">뮤:아크엔젤</text><text x="608.5" y="1322.3" font-size="42.1" font-weight="700" fill="#333333">이클립스</text><text x="95.5" y="1379.9" font-size="36" font-weight="400" fill="#6a6e7a">레벨 달성 시</text><text x="608.5" y="1379.9" font-size="36" font-weight="400" fill="#6a6e7a">레벨 달성 시</text><text x="96.1" y="1427.9" font-size="36" font-weight="400" fill="#6a6e7a">마일리지 및 쿠폰 지급</text><text x="609.1" y="1427.9" font-size="36.1" font-weight="400" fill="#6a6e7a">마일리지 적립</text><text x="95.9" y="1517.9" font-size="36" font-weight="400" fill="#8b8e97">2026.12.13 까지</text><text x="608.9" y="1517.9" font-size="36" font-weight="400" fill="#8b8e97">2026.11.22 까지</text><text x="753.8" y="1700.5" font-size="30" font-weight="500" fill="#ffffff">06:43:25</text><text x="137.6" y="1962.3" font-size="36.1" font-weight="500" fill="#fff">최대12,000M+쿠폰</text><text x="735" y="1961.1" font-size="34.7" font-weight="500" fill="#fff">2,000 M</text><text x="95.7" y="2057.3" font-size="42" font-weight="700" fill="#333333">도깨비의 세계</text><text x="609.1" y="2057.3" font-size="42.1" font-weight="700" fill="#333333">라그나로크M</text><text x="95.5" y="2114.9" font-size="36" font-weight="400" fill="#6a6e7a">레벨 달성 시</text><text x="608.5" y="2114.9" font-size="36" font-weight="400" fill="#6a6e7a">레벨 달성 시</text><text x="96.1" y="2162.9" font-size="36" font-weight="400" fill="#6a6e7a">마일리지 및 인게임 쿠폰</text><text x="609.1" y="2162.9" font-size="36.1" font-weight="400" fill="#6a6e7a">마일리지 적립</text><text x="95.9" y="2252.9" font-size="36" font-weight="400" fill="#8b8e97">2026.11.11 까지</text><text x="608.9" y="2252.9" font-size="36" font-weight="400" fill="#8b8e97">2026.10.01 까지</text><text x="233.3" y="2544.5" font-size="42.2" font-weight="500" fill="#ffffff">수령완료</text><text x="217.3" y="2689.8" font-size="34.5" font-weight="500" fill="#fff">52,323 M</text></svg></div>
+                </div>
+                <div class="hts-dim" id="heroTiltDim"></div>
+              </div>
+            </div>
+            <img class="hero-tilt-frame" src="assets/hero-phone-tilt.webp?v=20261215b" alt="">
+            <!-- 섹션 1: 폰 화면에서 떠오르는 게임카드 (테두리 위로 올라오도록 프레임 다음에 둠, 기울기는 화면과 같음) -->
+            <div class="hero-tilt-phone hero-tilt-pop"><div class="hero-pop-in"><div class="hero-pop3" id="heroPop3"><img src="assets/hero-mate-invite.webp?v=20261215" alt="2026.07.04 (토) 22:00 배그 GamerKing99 님 초대 - 거절 / 수락"></div><div class="hero-pop2" id="heroPop2"><img src="assets/hero-qr-login.webp?v=20261215" alt=""><i class="hq-scan"></i></div><div class="hero-pop" id="heroPop"><img src="assets/hero-card-open.webp?v=20261216" alt=""><span class="hp hp-brand">PICA PLAY</span><span class="hp hp-name"><b>레드</b>피카플레이 랭킹 501위</span><span class="hp hp-lb hp-lb1">게임명</span><span class="hp hp-v hp-game">리그오브레전드</span><span class="hp hp-lb hp-lb2">게임 닉네임</span><span class="hp hp-v hp-nick">crimm6389</span><span class="hp hp-sm hp-c1">TIER</span><span class="hp hp-sm hp-c2">피카플레이 랭킹</span><span class="hp hp-big hp-c1">Challenger</span><span class="hp hp-big hp-c2">501위</span></div></div></div>
+            <div class="hero-mates" id="heroMates"><div class="hmt hmt-a"><img class="hmt-p" src="assets/mate-p2.webp" alt=""><i class="hmt-b"><img src="assets/mate-star.webp" alt=""></i></div><div class="hmt hmt-b2"><img class="hmt-p" src="assets/mate-p1.webp" alt=""><i class="hmt-b"><img src="assets/mate-heart.webp" alt=""></i></div><div class="hmt hmt-c"><img class="hmt-p" src="assets/mate-p3.webp" alt=""><i class="hmt-b"><img src="assets/mate-fire.webp" alt=""></i></div></div>
+            <div class="hero-coins" id="heroCoins"><i class="hcn hcn2"><img src="assets/bn-coin2.webp" alt=""></i><i class="hcn hcn3"><img src="assets/bn-coin3.webp" alt=""></i><i class="hcn hcn1"><img src="assets/bn-coin1.webp" alt=""></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 서비스 소개 (섹션 3개 · PC: 섹션1·2는 화면 고정 후 세로 스크롤 → 카드 가로 이동 · 카드: 이미지 위 / 번호·제목·설명 아래) =====
+     이미지 없는 카드는 .svc-shot.is-empty 자리표시 → 이미지 받으면 <img>로 교체 -->
+
+<!-- ===== 섹션1. PC방 이용 =====
+     PC(1024 이상): 왼쪽 폰 고정 + 오른쪽 STEP 세로 목록. 스크롤해서 가운데 온 STEP의 화면으로 폰 화면이 바뀜 (JS: flowApply)
+     태블릿·모바일: STEP마다 글 + 화면 이미지가 세로로 쌓임 (.flow-shot) -->
+<section class="svc svc-flow" id="pcbang">
+  <div class="container svc-head">
+    <span class="tag" data-reveal>PC방 이용</span>
+    <h2 data-reveal style="--rd:.1s">피카플레이 하나면,<br><span class="grad">PC방 이용이 간편해요</span></h2>
+  </div>
+  <div class="container flow">
+    <div class="flow-phone" aria-hidden="true">
+      <div class="flow-phone-in">
+        <img class="flow-scr on" src="assets/svc-find.webp?v=20261217f" alt="">
+        <img class="flow-scr" src="assets/svc-login.webp?v=20261217f" alt="" loading="lazy">
+        <img class="flow-scr" src="assets/svc-picapay.webp?v=20261217f" alt="" loading="lazy">
+        <img class="flow-scr" src="assets/svc-pclock.webp?v=20261217f" alt="" loading="lazy">
+        <img class="flow-scr" src="assets/svc-milepay.webp?v=20261217f" alt="" loading="lazy">
+      </div>
+    </div>
+    <ol class="flow-steps">
+      <li class="flow-step on">
+        <div class="flow-txt"><span class="flow-no"><b>STEP 01</b>출발 전</span><h3>PC방 가기 전에 예약</h3><p>내 주변 PC방을 찾고, 원하는 자리를 <br>앱에서 미리 예약할 수 있어요</p></div>
+        <div class="svc-shot flow-shot"><img src="assets/svc-find.webp?v=20261217f" alt="PC방 찾기·예약 화면" loading="lazy"></div>
+      </li>
+      <li class="flow-step">
+        <div class="flow-txt"><span class="flow-no"><b>STEP 02</b>자리 착석</span><h3>1초 QR 로그인</h3><p>PC방 자리에서 QR을 스캔하면 아이디를 <br>직접 입력하지 않아도 로그인할 수 있어요</p></div>
+        <div class="svc-shot flow-shot"><img src="assets/svc-login.webp?v=20261217f" alt="QR 로그인 화면" loading="lazy"></div>
+      </li>
+      <li class="flow-step">
+        <div class="flow-txt"><span class="flow-no"><b>STEP 03</b>결제</span><h3>자리에서 바로 결제</h3><p>피카페이에 카드를 등록하면 자리에서 <br>클릭 한 번으로 결제할 수 있어요</p></div>
+        <div class="svc-shot flow-shot"><img src="assets/svc-picapay.webp?v=20261217f" alt="피카페이 결제 방법 선택 화면" loading="lazy"></div>
+      </li>
+      <li class="flow-step">
+        <div class="flow-txt"><span class="flow-no"><b>STEP 04</b>자리 비움</span><h3>자리 비울 땐 화면잠금</h3><p>잠깐 자리를 비울 때도 앱에서 <br>PC 화면 잠금을 관리할 수 있어요</p></div>
+        <div class="svc-shot flow-shot"><img src="assets/svc-pclock.webp?v=20261217f" alt="PC 화면잠금 관리 화면" loading="lazy"></div>
+      </li>
+      <li class="flow-step">
+        <div class="flow-txt"><span class="flow-no"><b>STEP 05</b>다음 방문</span><h3>마일리지로 PC방 무료이용</h3><p>플레이 미션으로 받은 피카 마일리지를 <br>이용권이나 먹거리를 살 때 사용할 수 있어요</p></div>
+        <div class="svc-shot flow-shot"><img src="assets/svc-milepay.webp?v=20261217f" alt="마일리지로 결제하는 화면" loading="lazy"></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== 섹션2. 게임 월렛 ===== -->
+<section class="svc is-hs alt" id="gamewallet">
+  <div class="svc-pin">
+    <div class="container svc-head">
+      <span class="tag" data-reveal>게임 월렛</span>
+      <h2 data-reveal style="--rd:.1s">게임 월렛으로<br><span class="grad">기록하고 나를 표현해요</span></h2>
+    </div>
+    <div class="container">
+      <div class="svc-grid">
+        <div class="svc-card" data-reveal style="--rd:0s"><div class="svc-in">
+          <div class="svc-shot has-pop"><img src="assets/svc-gamecard.webp?v=20261217f" alt="" loading="lazy"><img class="svc-pop" src="assets/svc-gamecard-pop.webp?v=20261217" alt="게임카드: 티어·피카플레이 랭킹·대표 뱃지" loading="lazy"></div>
+          <div class="svc-body"><span class="svc-num">01</span><b class="svc-title">게임카드로 나를 증명</b><p>게임 계정을 연결하면 내 티어와 전적을 <br>게임카드에서 한눈에 볼 수 있어요</p></div>
+        </div></div>
+        <div class="svc-card" data-reveal style="--rd:0.1s"><div class="svc-in">
+          <div class="svc-shot has-zoom"><img src="assets/svc-mate.webp?v=20261217f" alt="플레이 메이트 화면" loading="lazy"><img class="svc-zoom" src="assets/svc-z-mate.webp?v=20261217" alt="" aria-hidden="true" loading="lazy"></div>
+          <div class="svc-body"><span class="svc-num">02</span><b class="svc-title">같이 게임할 메이트 찾기</b><p>함께 플레이할 메이트를 찾고, <br>파티를 꾸려보세요</p></div>
+        </div></div>
+        <div class="svc-card" data-reveal style="--rd:0.2s"><div class="svc-in">
+          <div class="svc-shot has-zoom" style="--zw:82%"><img src="assets/svc-ranking.webp?v=20261217f" alt="피카랭킹 화면" loading="lazy"><img class="svc-zoom" src="assets/svc-z-ranking.webp?v=20261217" alt="" aria-hidden="true" loading="lazy"></div>
+          <div class="svc-body"><span class="svc-num">03</span><b class="svc-title">전국·단골 PC방 랭킹</b><p>내 게임 기록으로 전국 랭킹과 <br>단골 PC방 랭킹에 도전할 수 있어요</p></div>
+        </div></div>
+        <div class="svc-card" data-reveal style="--rd:0s"><div class="svc-in">
+          <div class="svc-shot has-zoom"><img src="assets/svc-report.webp?v=20261217f" alt="MY 리포트 화면" loading="lazy"><img class="svc-zoom" src="assets/svc-z-report.webp?v=20261217" alt="" aria-hidden="true" loading="lazy"></div>
+          <div class="svc-body"><span class="svc-num">04</span><b class="svc-title">나만을 위한 MY 리포트</b><p>PC방 이용 내역과 게임 플레이 기록을 <br>한곳에서 볼 수 있어요</p></div>
+        </div></div>
+        <div class="svc-card" data-reveal style="--rd:0.1s"><div class="svc-in">
+          <div class="svc-shot has-zoom"><img src="assets/svc-craftbox.webp?v=20261217f" alt="크래프트박스 랭킹전 화면" loading="lazy"><img class="svc-zoom" src="assets/svc-z-craftbox.webp?v=20261217" alt="" aria-hidden="true" loading="lazy"></div>
+          <div class="svc-body"><span class="svc-num">05</span><b class="svc-title">크래프트박스 소식</b><p>PC방과 내 PC에서 즐길 수 있는 크래프트박스 <br>콘텐츠와 보상 소식을 확인할 수 있어요</p></div>
+        </div><img class="svc-out" src="assets/svc-cb-icon.webp?v=20261217" alt="" aria-hidden="true" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="container svc-prog" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<!-- ===== 섹션3. 마일리지 ===== -->
+<section class="svc" id="mileage">
+  <div class="container svc-head">
+    <span class="tag" data-reveal>마일리지</span>
+    <h2 data-reveal style="--rd:.1s">게임도 즐기고,<br><span class="grad">마일리지도 모아요</span></h2>
+  </div>
+  <div class="container">
+    <div class="svc-grid is-3 is-bento">
+      <div class="svc-card is-big" data-reveal style="--rd:0s"><div class="svc-in">
+        <div class="svc-shot has-zoom" style="--zw:88%"><img src="assets/svc-reward.webp?v=20261217f" alt="리워드 충전소 게임 미션 목록 화면" loading="lazy"><img class="svc-zoom" src="assets/svc-z-reward.webp?v=20261217" alt="" aria-hidden="true" loading="lazy"></div>
+        <div class="svc-body"><span class="svc-num">01</span><b class="svc-title">게임하고 마일리지 받기</b><p>다양한 모바일 게임의 플레이 미션에 참여해 <br>피카 마일리지를 받을 수 있어요</p></div>
+      </div></div>
+      <div class="svc-card" data-reveal style="--rd:0.1s"><div class="svc-in">
+        <div class="svc-shot has-zoom"><img src="assets/svc-benefit.webp?v=20261217f" alt="혜택존 화면" loading="lazy"><img class="svc-zoom" src="assets/svc-z-benefit.webp?v=20261217" alt="" aria-hidden="true" loading="lazy"></div>
+        <div class="svc-body"><span class="svc-num">02</span><b class="svc-title">매일 들르는 혜택존</b><p>룰렛, 운세, 미니게임에 참여하고 <br>피카 마일리지를 모아보세요</p></div>
+      </div></div>
+      <div class="svc-card" data-reveal style="--rd:0.2s"><div class="svc-in">
+        <div class="svc-shot has-zoom" style="--zw:80%"><img src="assets/svc-mission.webp?v=20261217f" alt="게임 플레이 미션 화면" loading="lazy"><img class="svc-zoom" src="assets/svc-z-mission.webp?v=20261217" alt="" aria-hidden="true" loading="lazy"></div>
+        <div class="svc-body"><span class="svc-num">03</span><b class="svc-title">히든 플레이 미션</b><p>신작 게임이 출시되면 공개되는 <br>히든 플레이 미션에 도전해 보세요</p></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Download CTA ===== -->
+<section class="cta" id="download">
+  <!-- 설치 유도 배너: 콘텐츠 폭 안의 오렌지 카드(섹션과 구분) — 왼쪽 문구·버튼 / 오른쪽 QR(PC만) -->
+  <div class="cta-inner">
+    <div class="cta-coin l" aria-hidden="true"><img src="assets/bn-coin2.webp" alt=""></div>
+    <div class="cta-coin r" aria-hidden="true"><img src="assets/bn-coin3.webp" alt=""></div>
+    <div class="cta-txt">
+      <h2 data-reveal>30초만에 설치하고<br><em>평생 혜택 받자!</em></h2>
+      <p data-reveal style="--rd:.12s">설치하는 순간, 모든 플레이 기록과 혜택을 내 손안에!</p>
+      <button class="btn-dl btn-cta" data-reveal style="--rd:.24s" data-download data-ga="bottom_download"><span>지금 무료 설치</span><i class="btn-dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></button>
+    </div>
+    <div class="cta-qr" data-reveal style="--rd:.18s"><img src="assets/qr-download.webp" alt="피카플레이 앱 다운로드 QR (Android · iOS 공통)"><span>QR 찍고 바로 설치</span></div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <nav class="footer-policy">
+        <a href="http://www.mediaweb.co.kr/" target="_blank" rel="noopener">회사소개</a>
+        <a href="https://www.picaplay.com/snsOauth/getTermsHtml?type=1" target="_blank" rel="noopener">이용약관</a>
+        <a href="https://www.picaplay.com/snsOauth/getTermsHtml?type=2" target="_blank" rel="noopener" class="strong">개인정보처리방침</a>
+        <a href="https://www.picaplay.com/snsOauth/getTermsHtml?type=12" target="_blank" rel="noopener">이메일무단수집거부</a>
+      </nav>
+      <div class="footer-info">
+        <p><span>상호</span><b>(주)미디어웹</b><span>대표</span><b>김종인</b></p>
+        <p><span>주소</span><b>서울특별시 금천구 가산디지털1로 149 13,14층(가산동,신한이노플렉스)</b><span>TEL</span><b>1544-2552</b><span>FAX</span><b>02-859-8559</b></p>
+        <p><span>&#169; 2018 mediaweb., Inc.</span></p>
+      </div>
+    </div>
+    <div class="footer-family">
+      <strong>Family Site</strong>
+      <a href="http://www.mediaweb.co.kr/" target="_blank" rel="noopener">미디어웹</a>
+      <a href="http://www.pcbang.com/" target="_blank" rel="noopener">PC방닷컴</a>
+      <a href="http://www.gametrics.com/" target="_blank" rel="noopener">게임트릭스</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== 우측 윙배너 (화면 1720px 이상) ===== -->
+<aside class="wing hide" id="wing">
+  <button class="wing-qr" data-qr-open data-ga="wing_download"><img src="assets/pica-qr.webp" alt="피카플레이 앱 다운로드 QR"></button>
+  <a class="wing-cb" href="https://www.craftbox.kr" target="_blank" rel="noopener" data-ga="wing_craftbox"><img src="assets/cb-banner4.webp" alt="컬쳐랜드 상품권, PC방 이용 혜택까지! 크래프트박스 만나보세요! 바로가기"></a>
+</aside>
+
+<!-- ===== QR 팝업 ===== -->
+<div class="modal" id="qrModal" data-qr-close>
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <button class="modal-close" aria-label="닫기" data-qr-close>✕</button>
+    <div class="modal-head">
+      <b>폰 카메라로 찍으면 바로 설치돼요</b>
+      <span>QR을 스캔해 피카플레이 2.0을 무료로 설치하세요.</span>
+    </div>
+    <div class="modal-body">
+      <div class="modal-qr"><img src="assets/qr-download.webp" alt="피카플레이 앱 다운로드 QR (Android · iOS 공통)"></div>
+      <div class="modal-stores">
+        <a href="https://play.google.com/store/apps/details?id=com.mediaweb.picaplay&amp;hl=ko" target="_blank" rel="noopener" data-ga="qr_play">Google Play</a>
+        <a href="https://apps.apple.com/kr/app/%ED%94%BC%EC%B9%B4%ED%94%8C%EB%A0%88%EC%9D%B4/id1434266163" target="_blank" rel="noopener" data-ga="qr_appstore">App Store</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/grainient.js?v=20261130"></script>
+<script src="js/main.js?v=20261217c"></script>
+</body>
+</html>
